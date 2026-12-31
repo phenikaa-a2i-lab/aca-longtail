@@ -1,16 +1,15 @@
-# Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Imaging AI
+# Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Image Classification
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
 
-Official reproducibility codebase for the manuscript:
+Official codebase for the manuscript:
 
-> **Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Imaging AI: A Double-Control Causal Framework**  
-> **Trang Xuan Mai**¹ and **Hoa Ngoc Nguyen**²\*  
-> ¹ Applied AI Lab, Phenikaa School of Computing, Phenikaa University, Hanoi, 12116, Vietnam (`trang.maixuan@phenikaa-uni.edu.vn`)  
-> ² Center for Training and Healthcare Direction, Nghe An Friendship General Hospital, Nghe An, Vietnam (`nguyen.ngochoa.47s@kyoto-u.jp`)  
-> *Prepared for Health Information Science and Systems (Springer Nature), 2026.*
+> **Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Image Classification**  
+> **Hoa Ngoc Nguyen**¹ and **Trang Xuan Mai**²\*  
+> ¹ Center for Training and Healthcare Direction, Nghe An Friendship General Hospital, Nghe An, Vietnam (`nguyen.ngochoa.47s@kyoto-u.jp`)  
+> ² Applied AI Lab, Phenikaa School of Computing, Phenikaa University, Hanoi, 12116, Vietnam (`trang.maixuan@phenikaa-uni.edu.vn`)  
 
 ---
 
@@ -30,15 +29,6 @@ Official reproducibility codebase for the manuscript:
 
 ```text
 aca-longtail-release/
-├── results/
-│   ├── summary_tables.json             # 297 core MedMNIST+ runs (2,000-resample paired bootstrap)
-│   ├── summary_report.md               # Core campaign summary table
-│   ├── summary_hiss.json               # 81 extension runs (NCA, ViT-B/16, ResNet-50, clinical noise)
-│   ├── summary_hiss.md                 # Extension campaign summary table
-│   ├── controls_summary.json           # Matched-budget Late Annealing & lambda_nc sensitivity sweep
-│   ├── clean_ft_control_summary.json   # Pure clean fine-tuning (sigma=0) & frozen cRT controls
-│   ├── cross_family_probe_summary.json # Cross-family & out-of-band NCA generalization probes
-│   └── cuda_randaug_summary.json       # Multi-operation composite pipeline control (cf. CUDA)
 ├── scripts/
 │   ├── download_data.py                # Download official MedMNIST+ 28x28 & 224x224 archives
 │   ├── train_aca_benchmark.py          # Core 297-run double-control GPU benchmark
@@ -55,8 +45,6 @@ aca-longtail-release/
 │   ├── aca_data.py                     # Real MedMNIST+ loader, ACA policy, MI audit, arms W/I/P/U
 │   ├── aca_models.py                   # SmallCNN, Pretrained ResNet-18/50, ViT-B/16, WCE / Balanced Softmax
 │   └── aca_probes.py                   # Softmax probe G(sigma), oracle probe, cRT, bias refit
-├── tests/
-│   └── test_aca_pipeline.py            # Standalone unit tests (zero external downloads required)
 ├── CITATION.bib
 ├── LICENSE
 └── requirements.txt
@@ -77,9 +65,9 @@ pytest -q
 If you use this codebase, the double-control protocol, the softmax noise probe $G(\sigma)$, or Noise-Consistency Clean Annealing (NCA), please cite [CITATION.bib](CITATION.bib):
 
 ```bibtex
-@article{mai2026aca_hiss,
-  title   = {Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Imaging {AI}: A Double-Control Causal Framework},
-  author  = {Mai, Trang Xuan and Nguyen, Hoa Ngoc},
+@article{nguyen2026aca_hiss,
+  title   = {Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Image Classification},
+  author  = {Nguyen, Hoa Ngoc and Mai, Trang Xuan},
   journal = {Health Information Science and Systems},
   year    = {2026},
   note    = {Submitted}

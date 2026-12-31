@@ -68,8 +68,8 @@ If you use this codebase, the double-control protocol, the softmax noise probe $
 @article{nguyen2026aca_hiss,
   title   = {Auditing and Remediating Augmentation-Induced Shortcuts in Long-Tailed Medical Image Classification},
   author  = {Nguyen, Hoa Ngoc and Mai, Trang Xuan},
-  journal = {Health Information Science and Systems},
-  year    = {2026},
+  journal = {TBD},
+  year    = {TBD},
   note    = {Submitted}
 }
 ```
